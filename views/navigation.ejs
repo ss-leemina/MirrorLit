@@ -7,10 +7,10 @@
       <!-- 알림 버튼 : 새 알림이 있는 경우 -->
       <% if (isThereNewAlert) { %>
         <img src="/images/notification_unchecked.png" width="35">
-      <!-- 알림 버튼 : 새 알림이 없는 경우 -->
-      <% } else { %>
-        <img src="/images/notification.png" width="35">
-      <% } %>
+        <!-- 알림 버튼 : 새 알림이 없는 경우 -->
+        <% } else { %>
+          <img src="/images/notification.png" width="35">
+          <% } %>
     </span>
 
     <!-- 알림 팝업 -->
@@ -29,32 +29,36 @@
         </div>
         <div class="alert-content-area">
           <!-- 알림 목록 : 알림이 없는 경우 -->
-          <% if (commentalerts.length === 0) { %>
+          <% if (commentalerts.length===0) { %>
             <p class="alert-content">알림이 없습니다.</p>
-          <!-- 알림 목록 : 알림이 있는 경우 -->
-          <% } else { %>
-            <% commentalerts.forEach(alerts => { %>
-            <div class="alert-content-line">
-              <!-- 댓글 알림인 경우 -->
-              <% if ('alert_id' in alerts) { %>
-                <form method="POST" action="/alerts/alert/<%= alerts.alert_id %>/read">
-                  <button class="alert-category-<%= alerts.is_checked %>" type="submit"><%= alerts.alert_message %></button>
-                </form>
-                <form method="POST" action="/alerts/alert/<%= alerts.alert_id %>/delete">
-                  <button class="delete-alert" type="submit">&times;</button>
-                </form>
-              <!-- 사용자 알림인 경우 -->
-              <% } else { %>
-                <form method="POST" action="/alerts/notification/<%= alerts.notification_id %>/read">
-                  <button class="alert-category-<%= alerts.is_checked %>" type="submit"><%= alerts.message %></button>
-                 </form>
-               <form method="POST" action="/alerts/notification/<%= alerts.notification_id %>/delete">
-                 <button class="delete-alert" type="submit">&times;</button>
-               </form>
-              <% } %>
-            </div>
-            <% }) %>
-          <% } %>
+            <!-- 알림 목록 : 알림이 있는 경우 -->
+            <% } else { %>
+              <% commentalerts.forEach(alerts=> { %>
+                <div class="alert-content-line">
+                  <!-- 댓글 알림인 경우 -->
+                  <% if ('alert_id' in alerts) { %>
+                    <form method="POST" action="/alerts/alert/<%= alerts.alert_id %>/read">
+                      <button class="alert-category-<%= alerts.is_checked %>" type="submit">
+                        <%= alerts.alert_message %>
+                      </button>
+                    </form>
+                    <form method="POST" action="/alerts/alert/<%= alerts.alert_id %>/delete">
+                      <button class="delete-alert" type="submit">&times;</button>
+                    </form>
+                    <!-- 사용자 알림인 경우 -->
+                    <% } else { %>
+                      <form method="POST" action="/alerts/notification/<%= alerts.notification_id %>/read">
+                        <button class="alert-category-<%= alerts.is_checked %>" type="submit">
+                          <%= alerts.message %>
+                        </button>
+                      </form>
+                      <form method="POST" action="/alerts/notification/<%= alerts.notification_id %>/delete">
+                        <button class="delete-alert" type="submit">&times;</button>
+                      </form>
+                      <% } %>
+                </div>
+                <% }) %>
+                  <% } %>
         </div>
       </div>
     </div>
@@ -70,11 +74,11 @@
       로그아웃
     </a>
 
-  <!-- 로그인 되어있지 않다면 : 로그인 표시 -->
-  <% } else { %>
-    <!-- 로그인 버튼 -->
-    <a class="login" href="/users/login">
-      로그인
-    </a>
-  <% } %>
+    <!-- 로그인 되어있지 않다면 : 로그인 표시 -->
+    <% } else { %>
+      <!-- 로그인 버튼 -->
+      <a class="login" href="/users/login">
+        로그인
+      </a>
+      <% } %>
 </nav>

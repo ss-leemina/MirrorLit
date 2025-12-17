@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: mirrorlit-deploy
+spec:
+    replicas: 2
+    selector:
+        matchLabels:
+            app: mirrorlit
+    template:
+        metadata:
+            labels:
+                app: mirrorlit
+        spec:
+            containers:
+                - name: mirrorlit
+                  image: chsl123/mirrorlit:latest
+                  envFrom:
+                      - secretRef:
+                            name: mirrorlit-secret
+                  ports:
+                      - containerPort: 3000
